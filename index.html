@@ -64,6 +64,7 @@ figure.pano figcaption{font-size:.82rem;color:var(--gray-600);padding:10px 16px}
 .fact .v{font-size:1.15rem;font-weight:600;margin-top:2px}
 .fact .s{font-size:.8rem;opacity:.8}
 .seats{margin-top:22px;display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.14);border-radius:100px;padding:10px 20px;font-size:.95rem}
+.cta{display:inline-block;margin:24px 16px 0 0;background:var(--nat-green);color:#fff;font-weight:700;padding:12px 26px;border-radius:100px;text-decoration:none;font-size:1rem;vertical-align:middle}.cta:hover{background:#38941f}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent-gold);flex:none}
 .dot.open{background:var(--nat-green)}.dot.full{background:#f87171}
 
@@ -172,9 +173,10 @@ footer p{font-size:.85rem;opacity:.75}footer a{color:#fff}
       <div class="fact"><div class="k"><span class="en">Registration deadline</span><span class="de">Anmeldeschluss</span></div><div class="v">15 December 2026</div><div class="s"><span class="en">23:59 (CET)</span><span class="de">23:59 Uhr (MEZ)</span></div></div>
       <div class="fact"><div class="k"><span class="en">Places</span><span class="de">Plätze</span></div><div class="v"><span class="en">max. 14 students</span><span class="de">max. 14 Studierende</span></div><div class="s"><span class="en">double rooms, breakfast incl.</span><span class="de">Doppelzimmer, inkl. Frühstück</span></div></div>
     </div>
+    <a class="cta" href="#register"><span class="en">Register now</span><span class="de">Jetzt anmelden</span> →</a>
     <div class="seats" id="seatBadge" aria-live="polite">
-      <span class="dot" id="seatDot"></span>
-      <span id="seatText"><span class="en">Checking available places…</span><span class="de">Verfügbare Plätze werden geprüft…</span></span>
+      <span class="dot open" id="seatDot"></span>
+      <span id="seatText"><strong>Registration open</strong> until 15 December 2026</span>
     </div>
     <div class="photo-credit"><span class="en">Alhambra (Granada) with the Sierra Nevada behind</span><span class="de">Alhambra (Granada) mit der Sierra Nevada im Hintergrund</span></div>
   </div>
@@ -295,7 +297,7 @@ footer p{font-size:.85rem;opacity:.75}footer a{color:#fff}
     <textarea id="r_notes" name="notes" style="min-height:80px" maxlength="500"></textarea>
     <div class="hp"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <label class="check"><input type="checkbox" id="r_terms" required><span><span class="en">I have read the cost and baggage information: only 10 kg hand luggage is included in the flight, and a checked bag is at my own cost. I understand the final price is confirmed after the budget is approved, and that I must not buy a flight ticket before the field trip leader confirms my place.</span><span class="de">Ich habe die Informationen zu Kosten und Gepäck gelesen: Im Flug ist nur 10 kg Handgepäck enthalten, aufgegebenes Gepäck zahle ich selbst. Mir ist bekannt, dass der Endpreis nach Budgetbewilligung bestätigt wird und dass ich vor der Bestätigung durch die Exkursionsleitung kein Flugticket kaufe.</span></span></label>
-    <label class="check"><input type="checkbox" id="r_priv" required><span><span class="en">I agree that my data is stored for organising this field trip and deleted after the trip (see privacy note below).</span><span class="de">Ich stimme zu, dass meine Daten zur Organisation dieser Exkursion gespeichert und danach gelöscht werden (siehe Datenschutzhinweis unten).</span></span></label>
+    <label class="check"><input type="checkbox" id="r_priv" required><span><span class="en">I agree that my data is stored for organising this field trip and deleted after the trip.</span><span class="de">Ich stimme zu, dass meine Daten zur Organisation dieser Exkursion gespeichert und danach gelöscht werden.</span></span></label>
     <button class="btn" type="submit" id="regBtn"><span class="en">Submit registration</span><span class="de">Anmeldung absenden</span></button>
     <div class="msg" id="regMsg" role="status"></div>
   </form>
@@ -317,13 +319,6 @@ footer p{font-size:.85rem;opacity:.75}footer a{color:#fff}
   </form>
 </section>
 
-<section id="privacy">
-  <h2 style="font-size:1.2rem"><span class="en">Privacy note</span><span class="de">Datenschutzhinweis</span></h2>
-  <p class="small" style="max-width:860px">
-    <span class="en">Registration and contact data (name, e-mail, programme, semester, optional notes, message) are sent to a form handler operated by the course instructor, stored in a spreadsheet, and used only to organise this field trip and to answer your enquiry. They are deleted after the trip.</span>
-    <span class="de">Anmelde- und Kontaktdaten (Name, E-Mail, Studiengang, Semester, optionale Hinweise, Nachricht) werden an einen vom Dozenten betriebenen Formularempfänger gesendet, in einer Tabelle gespeichert und ausschließlich zur Organisation dieser Exkursion und zur Beantwortung deiner Anfrage verwendet. Sie werden nach der Exkursion gelöscht.</span>
-  </p>
-</section>
 </main>
 
 <footer>
@@ -363,9 +358,9 @@ function renderSeats(){
   const dot=document.getElementById('seatDot'),txt=document.getElementById('seatText');
   if(!configured){dot.className='dot';txt.innerHTML=t('Registration opens soon','Anmeldung startet in Kürze');return}
   if(closed()){dot.className='dot full';txt.innerHTML=t('Registration closed on 15 December 2026','Anmeldung am 15. Dezember 2026 geschlossen');return}
-  if(!seats){dot.className='dot';txt.innerHTML=t('Checking available places…','Verfügbare Plätze werden geprüft…');return}
+  if(!seats){dot.className='dot open';txt.innerHTML=t('<strong>Registration open</strong> until 15 December 2026','<strong>Anmeldung geöffnet</strong> bis 15. Dezember 2026');return}
   const free=Math.max(0,CONFIG.MAX_PLACES-seats.confirmed);
-  if(free>0){dot.className='dot open';txt.innerHTML=t(`Registration open until 15 Dec 2026 · <strong>${free}</strong> of ${CONFIG.MAX_PLACES} places available`,`Anmeldung bis 15.12.2026 · noch <strong>${free}</strong> von ${CONFIG.MAX_PLACES} Plätzen frei`)}
+  if(free>0){dot.className='dot open';txt.innerHTML=t(`<strong>Registration open</strong> until 15 Dec 2026 · ${free} of ${CONFIG.MAX_PLACES} places available`,`<strong>Anmeldung geöffnet</strong> bis 15.12.2026 · noch ${free} von ${CONFIG.MAX_PLACES} Plätzen frei`)}
   else{dot.className='dot full';txt.innerHTML=t('All places taken — waiting list open','Alle Plätze vergeben — Warteliste offen')}
 }
 async function loadSeats(){
