@@ -9,7 +9,7 @@
  */
 const CONFIG = {
   MAX_PLACES: 14,
-  DEADLINE: new Date('2026-12-15T23:59:59+01:00'),   // registration closes 15 Dec 2026, 23:59 CET
+  DEADLINE: new Date('2026-12-25T23:59:59+01:00'),   // registration closes 25 Dec 2026, 23:59 CET
   // Where notifications go. '' = the Gmail account that owns this script.
   // To skip Gmail forwarding and ALSO mail the FAU account directly, add it to EXTRA_NOTIFY.
   OWNER_EMAIL: '',

@@ -49,7 +49,7 @@ li b{{color:#04316A}}
 </div>
 <div class="dates">
   <div><div class="lab">Dates · Termin</div><div class="big">15 – 24 March 2027</div></div>
-  <div style="text-align:center"><div class="lab">Register by · Anmeldung bis</div><div class="big" style="color:#B85042">15 Dec 2026</div></div>
+  <div style="text-align:center"><div class="lab">Register by · Anmeldung bis</div><div class="big" style="color:#B85042">25 Dec 2026</div></div>
   <div class="r"><div class="lab">Places · Plätze</div><div class="big">max. 14</div></div>
 </div>
 <div class="mid">
